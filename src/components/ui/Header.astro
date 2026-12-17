@@ -1,0 +1,51 @@
+---
+import { site } from '~/config/site';
+import { TEMAS } from '~/config/temas';
+import { ruta } from '~/lib/routes';
+import type { UiDict } from '~/countries/types';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props { pais: string; ui: UiDict }
+const { pais, ui } = Astro.props;
+const enlaces = [
+  { href: ruta(pais, 'herramientas'), texto: ui.nav.herramientas },
+  { href: ruta(pais, 'glosario'), texto: ui.nav.glosario },
+  { href: ruta(pais, 'newsletter'), texto: ui.nav.newsletter },
+  { href: ruta(pais, 'acerca'), texto: ui.nav.acerca },
+];
+---
+<header class="border-b border-line bg-page/95">
+  <div class="contenedor flex items-center justify-between gap-4 py-3">
+    <a href={ruta(pais)} class="font-serif text-xl font-bold text-brand no-underline">{site.nombre}</a>
+
+    <nav aria-label={ui.nav.menuPrincipal} class="hidden items-center gap-6 md:flex">
+      <details class="relative">
+        <summary class="cursor-pointer list-none text-ink">{ui.nav.temas} <span aria-hidden="true">▾</span></summary>
+        <ul class="absolute left-0 z-20 mt-2 w-64 rounded-card border border-line bg-surface p-2 shadow-lg">
+          {TEMAS.map((t) => (
+            <li><a class="block rounded-lg px-3 py-2 text-ink no-underline hover:bg-soft" href={ruta(pais, 'tema', t)}>{ui.temas[t].nombre}</a></li>
+          ))}
+        </ul>
+      </details>
+      {enlaces.map((e) => <a class="text-ink no-underline hover:underline" href={e.href}>{e.texto}</a>)}
+      <ThemeToggle ui={ui} />
+    </nav>
+
+    <div class="flex items-center gap-2 md:hidden">
+      <ThemeToggle ui={ui} />
+      <details class="relative">
+        <summary class="inline-flex min-h-11 cursor-pointer list-none items-center rounded-full border border-line bg-surface px-4 text-ink">{ui.nav.abrirMenu}</summary>
+        <nav aria-label={ui.nav.menuPrincipal} class="absolute right-0 z-20 mt-2 w-72 rounded-card border border-line bg-surface p-3 shadow-lg">
+          <p class="px-3 pt-1 text-sm font-semibold text-muted">{ui.nav.temas}</p>
+          <ul>
+            {TEMAS.map((t) => <li><a class="block rounded-lg px-3 py-2 text-ink no-underline" href={ruta(pais, 'tema', t)}>{ui.temas[t].nombre}</a></li>)}
+          </ul>
+          <hr class="my-2 border-line" />
+          <ul>
+            {enlaces.map((e) => <li><a class="block rounded-lg px-3 py-2 text-ink no-underline" href={e.href}>{e.texto}</a></li>)}
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

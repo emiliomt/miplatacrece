@@ -1,0 +1,45 @@
+---
+import '~/styles/global.css';
+import { site } from '~/config/site';
+import { getPais } from '~/countries';
+import Header from '~/components/ui/Header.astro';
+import Footer from '~/components/ui/Footer.astro';
+import SEO from '~/components/ui/SEO.astro';
+
+interface Props {
+  pais: string;
+  titulo: string;
+  descripcion?: string;
+  tipo?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { pais: cc, titulo, descripcion, tipo, jsonLd, noindex } = Astro.props;
+const { config, ui } = getPais(cc);
+---
+<!doctype html>
+<html lang={config.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="alternate" type="application/rss+xml" title={site.nombre} href={`/${cc}/rss.xml`} />
+    <SEO titulo={titulo} descripcion={descripcion} ruta={Astro.url.pathname} tipo={tipo} lang={config.lang} jsonLd={jsonLd} noindex={noindex} />
+    <!-- Aplica el tema antes de pintar para evitar parpadeo -->
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('tema');
+          if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-brand-ink">{ui.a11y.saltarAlContenido}</a>
+    <Header pais={cc} ui={ui} />
+    <main id="contenido" class="flex-1"><slot /></main>
+    <Footer pais={config} ui={ui} />
+  </body>
+</html>

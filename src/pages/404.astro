@@ -1,0 +1,11 @@
+---
+import Base from '~/layouts/Base.astro';
+import { site } from '~/config/site';
+---
+<Base pais={site.paisPorDefecto} titulo="Página no encontrada" noindex>
+  <section class="contenedor seccion">
+    <h1 class="text-4xl">No encontramos esa página</h1>
+    <p class="mt-4 text-muted">Puede que el enlace haya cambiado.</p>
+    <p class="mt-6"><a class="boton" href={`/${site.paisPorDefecto}/`}>Ir al inicio</a></p>
+  </section>
+</Base>

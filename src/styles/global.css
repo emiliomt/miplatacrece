@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Paleta: verde profundo y crema. Pares texto/fondo verificados para contraste AA. */
+:root {
+  --c-page: #faf6ec;
+  --c-surface: #ffffff;
+  --c-soft: #f1ead8;
+  --c-ink: #17261e;
+  --c-muted: #4a5a50;
+  --c-line: #ddd4bd;
+  --c-brand: #0f3d2e;
+  --c-brand-ink: #faf6ec;
+  --c-link: #0f5a3f;
+  --c-accent: #b4781e;
+  color-scheme: light;
+}
+.dark {
+  --c-page: #0b1812;
+  --c-surface: #112319;
+  --c-soft: #17301f;
+  --c-ink: #ece6d5;
+  --c-muted: #a9b8ac;
+  --c-line: #26402f;
+  --c-brand: #8fd3a8;
+  --c-brand-ink: #0b1812;
+  --c-link: #8fd3a8;
+  --c-accent: #e0b25c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--c-page);
+  --color-surface: var(--c-surface);
+  --color-soft: var(--c-soft);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-brand: var(--c-brand);
+  --color-brand-ink: var(--c-brand-ink);
+  --color-link: var(--c-link);
+  --color-accent: var(--c-accent);
+  --font-serif: ui-serif, Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html { background: var(--c-page); }
+  body { @apply bg-page font-sans text-ink antialiased; font-size: 1.0625rem; line-height: 1.7; }
+  h1, h2, h3, h4 { @apply font-serif text-ink; line-height: 1.2; letter-spacing: -0.01em; }
+  a { @apply text-link underline decoration-1 underline-offset-4; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--c-accent); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .contenedor { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .tarjeta { @apply rounded-card border border-line bg-surface p-6; }
+  .boton { @apply inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-6 font-semibold text-brand-ink no-underline; }
+  .boton:hover { @apply opacity-90 no-underline; }
+  .boton-suave { @apply inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-surface px-6 font-semibold text-ink no-underline; }
+  .etiqueta { @apply inline-block rounded-full bg-soft px-3 py-1 text-sm font-medium text-muted no-underline; }
+  .aviso { @apply rounded-card border border-line bg-soft p-4 text-sm text-muted; }
+  .seccion { @apply py-14 sm:py-20; }
+
+  /* Tipografía de artículos */
+  .prose {
+    --tw-prose-body: var(--c-ink);
+    --tw-prose-headings: var(--c-ink);
+    --tw-prose-links: var(--c-link);
+    --tw-prose-bold: var(--c-ink);
+    --tw-prose-counters: var(--c-muted);
+    --tw-prose-bullets: var(--c-muted);
+    --tw-prose-hr: var(--c-line);
+    --tw-prose-quotes: var(--c-ink);
+    --tw-prose-quote-borders: var(--c-accent);
+    --tw-prose-captions: var(--c-muted);
+    --tw-prose-th-borders: var(--c-line);
+    --tw-prose-td-borders: var(--c-line);
+    max-width: 68ch;
+  }
+  .prose h2 { font-family: var(--font-serif); }
+}

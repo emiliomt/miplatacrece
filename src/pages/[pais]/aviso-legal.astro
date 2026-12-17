@@ -1,0 +1,22 @@
+---
+import { paisesActivos, getPais } from '~/countries';
+import Base from '~/layouts/Base.astro';
+
+export function getStaticPaths() {
+  return paisesActivos().map((p) => ({ params: { pais: p.codigo } }));
+}
+const { pais } = Astro.params;
+const { config, ui } = getPais(pais);
+---
+<Base pais={pais} titulo={ui.footer.avisoLegal} descripcion={config.legal.avisoCorto}>
+  <article class="contenedor seccion">
+    <h1 class="text-4xl">{ui.footer.avisoLegal}</h1>
+    <div class="prose mt-8">
+      <p>{config.legal.avisoCorto}</p>
+      <h2>Herramientas</h2>
+      <p>{config.legal.avisoHerramienta}</p>
+      <h2>Artículos</h2>
+      <p>{config.legal.avisoArticulo}</p>
+    </div>
+  </article>
+</Base>

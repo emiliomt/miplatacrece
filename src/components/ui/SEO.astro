@@ -1,0 +1,29 @@
+---
+import { site } from '~/config/site';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  /** Ruta canónica absoluta del sitio (p. ej. /mx/). */
+  ruta: string;
+  tipo?: 'website' | 'article';
+  lang: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { titulo, descripcion = site.descripcion, ruta, tipo = 'website', lang, jsonLd, noindex } = Astro.props;
+const canonical = new URL(ruta, site.url).toString();
+const tituloCompleto = titulo === site.nombre ? titulo : `${titulo} | ${site.nombre}`;
+---
+<title>{tituloCompleto}</title>
+<meta name="description" content={descripcion} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+<meta property="og:site_name" content={site.nombre} />
+<meta property="og:title" content={tituloCompleto} />
+<meta property="og:description" content={descripcion} />
+<meta property="og:type" content={tipo} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={lang.replace('-', '_')} />
+<meta name="twitter:card" content="summary" />
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

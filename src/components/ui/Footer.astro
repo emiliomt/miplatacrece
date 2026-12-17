@@ -1,0 +1,40 @@
+---
+import { site } from '~/config/site';
+import { TEMAS } from '~/config/temas';
+import { ruta } from '~/lib/routes';
+import type { CountryConfig, UiDict } from '~/countries/types';
+
+interface Props { pais: CountryConfig; ui: UiDict }
+const { pais, ui } = Astro.props;
+const cc = pais.codigo;
+---
+<footer class="mt-20 border-t border-line bg-soft">
+  <div class="contenedor grid gap-10 py-12 md:grid-cols-3">
+    <div>
+      <p class="font-serif text-xl font-bold text-brand">{site.nombre}</p>
+      <p class="mt-2 text-muted">{site.descripcion}</p>
+    </div>
+    <nav aria-label={ui.footer.explora}>
+      <p class="font-semibold">{ui.footer.explora}</p>
+      <ul class="mt-2 space-y-1">
+        {TEMAS.map((t) => <li><a href={ruta(cc, 'tema', t)}>{ui.temas[t].nombre}</a></li>)}
+        <li><a href={ruta(cc, 'herramientas')}>{ui.nav.herramientas}</a></li>
+        <li><a href={ruta(cc, 'glosario')}>{ui.nav.glosario}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label={ui.footer.sitio}>
+      <p class="font-semibold">{ui.footer.sitio}</p>
+      <ul class="mt-2 space-y-1">
+        <li><a href={ruta(cc, 'acerca')}>{ui.nav.acerca}</a></li>
+        <li><a href={ruta(cc, 'metodologia')}>{ui.footer.metodologia}</a></li>
+        <li><a href={ruta(cc, 'transparencia')}>{ui.footer.transparencia}</a></li>
+        <li><a href={ruta(cc, 'aviso-legal')}>{ui.footer.avisoLegal}</a></li>
+        <li><a href={ruta(cc, 'newsletter')}>{site.newsletter.nombre}</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="contenedor border-t border-line py-6">
+    <p class="aviso" role="note"><strong>{ui.footer.legal}:</strong> {pais.legal.avisoCorto}</p>
+    <p class="mt-4 text-sm text-muted">© {new Date().getFullYear()} {site.nombre}. {ui.footer.derechos}</p>
+  </div>
+</footer>
